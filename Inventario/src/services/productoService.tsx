@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, updateDoc, deleteDoc, onSnapshot } from 'firebase/firestore'
+import { addDoc, collection, doc, updateDoc, deleteDoc, onSnapshot, query, where,orderBy, getDocs } from 'firebase/firestore'
 import { db } from '../firebase';
 
 export interface Producto {
@@ -48,4 +48,25 @@ export const actualizarProducto = async (id: string, nombre: string, cantidad: n
 export const eliminarProducto = async (id: string) => {
   const productoRef = doc(db, 'productos', id);
   await deleteDoc(productoRef);
+}
+
+
+export const obtenerProductosDisponibles = async (): Promise<Producto[]> => {
+
+  const consulta= query(
+    collection(db, 'productos'),
+    where('cantidad', '>', 0),
+    where('precio', '>=', 100),
+    where('precio', '<=', 500),
+    where('categoria', '==', 'tecnología'),
+    orderBy('cantidad', 'asc')
+  );
+
+  const querySnapshot = await getDocs(consulta);
+  const productos = querySnapshot.docs.map((documento) => ({
+
+    id: documento.id,
+    ...documento.data()
+  })) as Producto[];
+  return productos;
 }
