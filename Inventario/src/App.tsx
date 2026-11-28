@@ -4,9 +4,11 @@ import ProductoForm from './components/ProductoForm';
 import { ProductoLista } from './components/ProductoLista';
 import { ToastProvider } from './components/ToastProvider';
 import { VehiculosPage } from './pages/VehiculosPage';
-import { obtenerProductosDisponibles, type Producto } from './services/productoService';
+import type { Producto } from './services/productoService';
+import { ProductoListaPaginada } from './components/ProductoListaPaginada';
+import { VehiculoListaPaginada } from './components/VehiculoListaPaginada';
 
-type Pagina = 'productos' | 'vehiculos';
+type Pagina = 'productos' | 'vehiculos' | 'paginacion';
 
 function App() {
   const [pagina, setPagina] = useState<Pagina>('productos');
@@ -31,6 +33,12 @@ function App() {
           >
             🚗 Vehículos
           </button>
+          <button
+            className={`tab ${pagina === 'paginacion' ? 'tab--activa' : ''}`}
+            onClick={() => setPagina('paginacion')}
+          >
+            📄 Paginación
+          </button>
         </nav>
 
         {pagina === 'productos' ? (
@@ -50,12 +58,9 @@ function App() {
               <ProductoLista onEditar={setProductosEditar} editandoId={productosEditar?.id} />
             </main>
 
-            <button onClick={async()=>{
-              const productosDeConsulta=await obtenerProductosDisponibles();
-              console.log('Productos disponibles:', productosDeConsulta);
-            }}>Consultar Productos</button>
+            <ProductoListaPaginada />
           </>
-        ) : (
+        ) : pagina === 'vehiculos' ? (
           <>
             <header className="hero">
               <span className="hero__badge">● Colección vehiculos</span>
@@ -65,6 +70,18 @@ function App() {
 
             <main>
               <VehiculosPage />
+            </main>
+          </>
+        ) : (
+          <>
+            <header className="hero">
+              <span className="hero__badge">● 10 registros por página</span>
+              <h1>Paginación <span className="gradient-text">Eficiente</span></h1>
+              <p className="hero__sub">Taller 8: paginación real en Firestore con orderBy, limit y startAfter.</p>
+            </header>
+
+            <main>
+              <VehiculoListaPaginada />
             </main>
           </>
         )}

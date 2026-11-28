@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, updateDoc, deleteDoc, onSnapshot, query, where,orderBy, getDocs } from 'firebase/firestore'
+import { addDoc, collection, doc, updateDoc, deleteDoc, onSnapshot, query, where,orderBy, getDocs, limit, QueryDocumentSnapshot, startAfter, type DocumentData} from 'firebase/firestore'
 import { db } from '../firebase';
 
 export interface Producto {
@@ -59,6 +59,7 @@ export const obtenerProductosDisponibles = async (): Promise<Producto[]> => {
     where('precio', '>=', 100),
     where('precio', '<=', 500),
     where('categoria', '==', 'tecnología'),
+    limit(3),
     orderBy('cantidad', 'asc')
   );
 
@@ -69,4 +70,32 @@ export const obtenerProductosDisponibles = async (): Promise<Producto[]> => {
     ...documento.data()
   })) as Producto[];
   return productos;
+}
+
+export const obtenerProductosPaginados = async(ultimoDocumento?: QueryDocumentSnapshot<DocumentData>)=>{
+  let consulta ;
+
+  if(ultimoDocumento){
+    consulta=query(
+      collection(db,'productos'),
+      orderBy('precio','asc'),
+      startAfter(ultimoDocumento),
+      limit(5)
+    )
+  }else{
+    consulta=query(
+      collection(db,'productos'),
+      orderBy('precio','asc'),
+      limit(5)
+    );
+  }
+
+  const snapshot=await getDocs(consulta);
+  const productos=snapshot.docs.map((documentos)=>({
+    id:documentos.id,
+    ...documentos.data()
+  })) as Producto[];
+  
+  const nuevoUltimoDoc=snapshot.docs[snapshot.docs.length-1];
+  return { productos, ultimoDocumento: nuevoUltimoDoc };
 }

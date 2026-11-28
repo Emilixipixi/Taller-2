@@ -1,5 +1,5 @@
 import { collection, doc, getCountFromServer, writeBatch } from 'firebase/firestore';
-import { db } from '../firebase';
+import { db } from '../firebase.ts';
 
 export type TipoVehiculo = 'Sedan' | 'SUV' | 'Pickup' | 'Hatchback';
 

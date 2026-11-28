@@ -596,3 +596,54 @@
   letter-spacing: 1.2px;
   color: var(--muted);
 }
+
+/* ============ Productos paginados ============ */
+.paginada { margin-top: 48px; }
+.paginada__acciones { display: flex; justify-content: center; margin-top: 20px; color: var(--muted); }
+
+/* ============ Vehículos paginados (tabla) ============ */
+.tabla-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  transition: opacity 0.2s;
+}
+.tabla-wrap--cargando { opacity: 0.55; }
+.tabla { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tabla th {
+  text-align: left;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.tabla td { padding: 12px 16px; border-bottom: 1px solid var(--border); color: var(--text); white-space: nowrap; }
+.tabla tbody tr:last-child td { border-bottom: none; }
+.tabla tbody tr { animation: aparecer 0.3s ease both; }
+.tabla tbody tr:hover { background: var(--surface-strong); }
+.tabla td strong { color: var(--text-h); }
+.tabla .num { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla td.num:last-child { color: var(--text-h); font-weight: 600; }
+.tabla__n { font-family: var(--mono); color: var(--muted); width: 48px; }
+.tabla__icono { margin-right: 8px; }
+.fila-skeleton {
+  height: 46px;
+  margin: 8px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--surface) 25%, var(--surface-strong) 50%, var(--surface) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.3s infinite linear;
+}
+
+.paginador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+}
+.paginador__info { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
